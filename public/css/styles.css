@@ -1,0 +1,28 @@
+:root{color-scheme:light;--bg:#f3f7f6;--card:#fff;--ink:#0d2b2e;--soft:#4a6366;--line:#c9d8d6;--brand:#0b6b63;--on:#fff;--hi:#ffd23f;--hiink:#0d2b2e;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1f21;--card:#132d30;--ink:#e8f3f1;--soft:#a3bfbc;--line:#2b4c4f;--brand:#5fd0c2;--on:#06201e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1f21;--card:#132d30;--ink:#e8f3f1;--soft:#a3bfbc;--line:#2b4c4f;--brand:#5fd0c2;--on:#06201e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif}
+main,header,footer{max-width:60rem;margin:auto;padding:1.25rem}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0 0 .6rem}
+h1{font-size:clamp(2.2rem,8vw,4rem);font-weight:800;max-width:15ch}
+h2{font-size:1.7rem;margin-top:3rem}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:1.4rem;margin:0}
+a{color:var(--brand)}
+.btn,button{font:600 1rem "Instrument Sans",system-ui,sans-serif;background:var(--brand);color:var(--on);border:0;border-radius:6px;padding:.75rem 1.1rem;cursor:pointer;text-decoration:none;display:inline-block}
+.roles{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
+.roles li{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:space-between;align-items:center;padding:1rem 0;border-bottom:1px solid var(--line)}
+.roles h3{margin:0 0 .2rem;font-size:1.2rem}
+.roles p{margin:0;color:var(--soft)}
+.roles div{flex:1 1 16rem}
+.roles button{background:var(--hi);color:var(--hiink)}
+ol{padding-left:1.2rem}
+form{display:grid;gap:.9rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.25rem}
+label{display:grid;gap:.3rem;font-weight:600}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.65rem;width:100%}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+#msg{white-space:pre-line;font-weight:600}
+footer{color:var(--soft);margin-top:2rem}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:.5rem;text-align:left;vertical-align:top}.scroll{overflow-x:auto}.error{color:#c0392b;margin:0}
