@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\SpecialistRequest;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 class RequestController extends Controller
@@ -29,15 +30,21 @@ class RequestController extends Controller
             'name' => ['required', 'string', 'max:100'],
             'contact' => ['required', 'string', 'max:150'],
             'need' => ['required', 'string', 'max:2000'],
+            'idempotency_key' => ['required','uuid'],
         ]);
+        DB::transaction(function() use($data) {
+            $item = SpecialistRequest::firstOrCreate(['idempotency_key' =>$data['idempotency_key']], $data);
+            if ($items->wasRecentlyCreated) {
+            $item->histories()->create(['to_status' => 'new']);
+            }
+        });
 
-        SpecialistRequest::create($data);
-
-        return redirect()->to(route('home').'#request')->with('status', 'Request sent. We will contact you.');
+        return redirect()->to(route('home').'#request')->with('status','Request sent. We will contact you.');
     }
-
+    
     public function index()
     {
-        return view('requests', ['requests' => SpecialistRequest::latest()->paginate(20)]);
+        return view('requests',['requests' => SpecialistRequest::latest()->paginate(20)]);
     }
+
 }

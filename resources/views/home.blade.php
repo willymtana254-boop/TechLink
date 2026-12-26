@@ -110,6 +110,7 @@
         </div>
         <form method="POST" action="{{ route('requests.store') }}">
             @csrf
+            <input type="hidden" name="idempotency_key" value="{{ Str::uuid() }}">
             @if (session('status'))<p id="msg" class="status-message" role="status">{{ session('status') }}</p>@endif
             @foreach ($errors->all() as $error)<p class="error">{{ $error }}</p>@endforeach
             <div class="form-grid">
