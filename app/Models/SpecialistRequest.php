@@ -7,14 +7,26 @@ use Illuminate\Database\Eloquent\Model;
 class SpecialistRequest extends Model
 {
     public const TRANSITIONS = [
-        'new' => ['assigned','cancelled'],
+        'new' => ['assigned', 'cancelled'],
         'assigned' => ['in_progress', 'cancelled'],
+        'in_progress' => ['completed', 'cancelled'],
         'completed' => [],
         'cancelled' => [],
     ];
 
-    protected $fillable = [ 'role','contact','need','status','assigned_to','idempotency_key'];
-    protected $attributes = [ 'status' => 'new'];
+    protected $fillable = [
+        'role',
+        'name',
+        'contact',
+        'need',
+        'status',
+        'assigned_to',
+        'idempotency_key',
+    ];
+
+    protected $attributes = [
+        'status' => 'new',
+    ];
 
     public function histories()
     {
