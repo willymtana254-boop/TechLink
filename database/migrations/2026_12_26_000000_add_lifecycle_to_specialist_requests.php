@@ -8,22 +8,30 @@ return new class extends Migration
 {
     public function up(): void
     {
-Schema::create('speecialist_requests',)
-   function (Blueprint $table) {
-            $table->id();
-            $table->string('role');
-            $table->string('name'),
-100);
+        Schema::table('specialist_requests', function (Blueprint $table) {
+            $table->string('status')->default('new')->index();
+            $table->string('assigned_to', 100)->nullable();
+            $table->uuid('idempotency_key')->nullable()->unique();
+        });
 
-$table -> string('contact', 150);
-           $table->text('need');
-           $table->timestamps();
-       });
+        Schema::create('status_histories', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('specialist_request_id')->constrained()->cascadeOnDelete();
+            $table->string('from_status')->nullable();
+            $table->string('to_status');
+            $table->string('assigned_to', 100)->nullable();
+            $table->string('changed_by')->nullable();
+            $table->timestamps();
+        });
     }
 
     public function down(): void
-    }
-
-Schema::dropIfExists('specialist_requests');
+    {
+        Schema::dropIfExists('status_histories');
+        Schema::table('specialist_requests', function (Blueprint $table) {
+            $table->dropUnique(['idempotency_key']);
+            $table->dropIndex(['status']);
+            $table->dropColumn(['status', 'assigned_to', 'idempotency_key']);
+        });
     }
 };
